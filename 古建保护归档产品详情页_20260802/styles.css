@@ -908,12 +908,13 @@ img { max-width: 100%; }
 
 @media (min-width: 960px) {
   .product-tour {
+    --gallery-stage-height: clamp(340px, calc(100svh - 350px), 560px);
     display: grid;
-    grid-template-columns: minmax(0, 1fr) clamp(244px, 22vw, 284px);
+    grid-template-columns: minmax(0, 1fr) clamp(160px, 15vw, 190px);
     grid-template-areas:
       "header header"
       "stage thumbnails"
-      "caption thumbnails";
+      "caption .";
     column-gap: 16px;
   }
 
@@ -926,7 +927,7 @@ img { max-width: 100%; }
 
   .gallery-stage {
     grid-area: stage;
-    height: clamp(340px, calc(100svh - 350px), 560px);
+    height: var(--gallery-stage-height);
   }
 
   .gallery-image-button {
@@ -943,22 +944,39 @@ img { max-width: 100%; }
 
   .gallery-thumbnails {
     grid-area: thumbnails;
-    padding: 0 4px 0 0;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: repeat(5, minmax(0, 1fr));
+    width: 100%;
+    height: var(--gallery-stage-height);
+    min-height: 0;
+    padding: 0 8px 0 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
     grid-auto-flow: row;
-    grid-auto-columns: auto;
+    grid-auto-columns: unset;
+    grid-auto-rows: max-content;
     gap: 10px;
-    overflow: visible;
-    align-self: stretch;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-inline: auto;
+    overscroll-behavior-block: contain;
+    scroll-snap-type: block mandatory;
+    align-self: start;
+    scrollbar-color: var(--ink) #dfe3e9;
+    scrollbar-width: thin;
+  }
+
+  .gallery-thumbnails::-webkit-scrollbar { width: 8px; }
+  .gallery-thumbnails::-webkit-scrollbar-track { background: #dfe3e9; }
+  .gallery-thumbnails::-webkit-scrollbar-thumb {
+    border: 2px solid #dfe3e9;
+    background: var(--ink);
   }
 
   .gallery-thumb {
     min-width: 0;
     min-height: 0;
-    height: 100%;
-    padding: 4px;
-    gap: 4px;
+    height: auto;
+    padding: 6px;
+    gap: 7px;
   }
 }
 
@@ -966,7 +984,8 @@ img { max-width: 100%; }
   .case-section#product-tour { scroll-margin-top: 88px; }
 
   .product-tour {
-    grid-template-columns: minmax(0, 1fr) 232px;
+    --gallery-stage-height: clamp(320px, calc(100svh - 390px), 430px);
+    grid-template-columns: minmax(0, 1fr) 176px;
     column-gap: 14px;
   }
 
@@ -975,13 +994,11 @@ img { max-width: 100%; }
     line-height: 1.15;
   }
 
-  .gallery-stage { height: clamp(320px, calc(100svh - 390px), 430px); }
-
   .gallery-thumbnails { gap: 8px; }
 
   .gallery-thumb {
-    padding: 3px;
-    gap: 3px;
+    padding: 5px;
+    gap: 5px;
   }
 
   .gallery-thumb span {

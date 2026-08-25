@@ -15,6 +15,7 @@ const galleryDescription = document.querySelector('[data-gallery-description]');
 const galleryCount = document.querySelector('[data-gallery-count]');
 const galleryIndex = document.querySelector('[data-gallery-index]');
 const galleryOpen = document.querySelector('[data-gallery-open]');
+const galleryThumbnailRail = document.querySelector('.gallery-thumbnails');
 const galleryThumbs = [...document.querySelectorAll('.gallery-thumb')];
 
 const imageDialog = document.querySelector('[data-image-dialog]');
@@ -119,6 +120,26 @@ function preloadAdjacentSlides() {
   });
 }
 
+function revealThumbnail(thumb) {
+  if (!galleryThumbnailRail || !thumb) return;
+  const railRect = galleryThumbnailRail.getBoundingClientRect();
+  const thumbRect = thumb.getBoundingClientRect();
+  let top = galleryThumbnailRail.scrollTop;
+
+  if (thumbRect.top < railRect.top) {
+    top -= railRect.top - thumbRect.top;
+  } else if (thumbRect.bottom > railRect.bottom) {
+    top += thumbRect.bottom - railRect.bottom;
+  } else {
+    return;
+  }
+
+  galleryThumbnailRail.scrollTo({
+    top,
+    behavior: reducedMotion ? 'auto' : 'smooth'
+  });
+}
+
 function setSlide(index, options = {}) {
   if (!slides.length || !galleryImage || !galleryTitle || !galleryDescription || !galleryCount || !galleryIndex) return;
   currentIndex = normalizedIndex(index);
@@ -138,11 +159,7 @@ function setSlide(index, options = {}) {
   });
 
   if (options.revealThumbnail !== false) {
-    galleryThumbs[currentIndex]?.scrollIntoView({
-      behavior: reducedMotion ? 'auto' : 'smooth',
-      block: 'nearest',
-      inline: 'center'
-    });
+    revealThumbnail(galleryThumbs[currentIndex]);
   }
 
   if (imageDialog?.open) updateDialog(slide);
