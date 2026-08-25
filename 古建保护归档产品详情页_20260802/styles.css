@@ -979,9 +979,14 @@ img { max-width: 100%; }
 
   .gallery-thumbnails { gap: 8px; }
 
+  .gallery-thumb {
+    padding: 3px;
+    gap: 3px;
+  }
+
   .gallery-thumb span {
     font-size: 10px;
-    line-height: 16px;
+    line-height: 14px;
   }
 }
 
