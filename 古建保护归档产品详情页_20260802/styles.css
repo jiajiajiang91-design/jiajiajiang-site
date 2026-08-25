@@ -345,10 +345,42 @@ img { max-width: 100%; }
   font: 700 13px/19px var(--mono);
 }
 
-.tour-header-actions a {
-  font-size: 13px;
-  font-weight: 700;
-  text-underline-offset: 4px;
+.tour-product-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+}
+
+.tour-product-entry {
+  min-height: 50px;
+  padding: 12px 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 2px solid var(--ink);
+  background: var(--ink);
+  color: var(--white);
+  box-shadow: 4px 4px 0 var(--yellow);
+  font: 700 13px/20px var(--mono);
+  text-decoration: none;
+  transition: transform .16s ease, box-shadow .16s ease;
+}
+
+.tour-product-entry:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--yellow);
+}
+
+.tour-product-entry:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 4px;
+}
+
+.tour-product-cta small {
+  color: var(--subtle);
+  font: 700 10px/16px var(--mono);
 }
 
 .gallery-stage {
@@ -1080,8 +1112,20 @@ img { max-width: 100%; }
   .tour-header-actions {
     width: 100%;
     flex-direction: row;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
+  }
+
+  .tour-product-cta {
+    max-width: calc(100% - 74px);
+  }
+
+  .tour-product-entry {
+    width: 100%;
+  }
+
+  .tour-product-cta small {
+    text-align: right;
   }
 
   .gallery-nav,
