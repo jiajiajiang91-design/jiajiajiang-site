@@ -501,7 +501,7 @@ img { max-width: 100%; }
 }
 
 .section-heading {
-  max-width: 1050px;
+  max-width: var(--max);
   margin-bottom: 42px;
 }
 
@@ -512,6 +512,7 @@ img { max-width: 100%; }
   font-weight: 900;
   line-height: 1.22;
   letter-spacing: -1.4px;
+  text-wrap: balance;
 }
 
 .section-heading > p:last-child,
@@ -750,7 +751,7 @@ img { max-width: 100%; }
 }
 
 .scope-in { background: var(--soft-green); }
-.scope-out { background: var(--soft-red); }
+.scope-responsibility { background: var(--soft-yellow); }
 
 .scope-card h3 { margin-top: 18px; }
 
@@ -1014,6 +1015,14 @@ img { max-width: 100%; }
     height: auto;
     padding: 6px;
     gap: 7px;
+  }
+}
+
+@media (min-width: 1180px) {
+  .section-heading h2,
+  .closing-section h2,
+  .tour-header h2 {
+    white-space: nowrap;
   }
 }
 
