@@ -934,22 +934,26 @@ img { max-width: 100%; }
 @media (min-width: 960px) {
   .product-tour {
     --gallery-stage-height: clamp(340px, calc(100svh - 350px), 560px);
+    --gallery-rail-width: clamp(160px, 15vw, 190px);
+    --gallery-column-gap: 16px;
+    --gallery-rail-padding: 8px;
+    --gallery-scrollbar-space: 10px;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) clamp(160px, 15vw, 190px);
+    grid-template-columns: minmax(0, 1fr) var(--gallery-rail-width);
     grid-template-areas:
       "header header"
       "stage thumbnails"
       "caption .";
-    column-gap: 16px;
+    column-gap: var(--gallery-column-gap);
   }
 
   .tour-header {
     grid-area: header;
-    padding: 6px 8px 12px;
+    padding: 6px 0 12px;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 160px clamp(160px, 15vw, 190px);
+    grid-template-columns: minmax(0, 1fr) var(--gallery-rail-width);
     align-items: stretch;
-    column-gap: 16px;
+    column-gap: var(--gallery-column-gap);
   }
 
   .tour-header h2 { margin: 6px 0 4px; }
@@ -957,10 +961,23 @@ img { max-width: 100%; }
   .tour-header-actions { display: contents; }
 
   .tour-product-cta {
-    grid-column: 3;
+    grid-column: 2;
     grid-row: 1;
     align-self: end;
-    justify-self: end;
+    justify-self: stretch;
+    width: 100%;
+    padding-right: calc(var(--gallery-rail-padding) + var(--gallery-scrollbar-space));
+    align-items: stretch;
+  }
+
+  .tour-product-entry {
+    width: 100%;
+    padding-inline: 10px;
+    white-space: nowrap;
+  }
+
+  .tour-product-cta small {
+    text-align: center;
   }
 
   .gallery-stage {
@@ -985,7 +1002,7 @@ img { max-width: 100%; }
     width: 100%;
     height: var(--gallery-stage-height);
     min-height: 0;
-    padding: 0 8px 0 0;
+    padding: 0 var(--gallery-rail-padding) 0 0;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: none;
     grid-auto-flow: row;
@@ -1031,8 +1048,8 @@ img { max-width: 100%; }
 
   .product-tour {
     --gallery-stage-height: clamp(320px, calc(100svh - 390px), 430px);
-    grid-template-columns: minmax(0, 1fr) 176px;
-    column-gap: 14px;
+    --gallery-rail-width: 176px;
+    --gallery-column-gap: 14px;
   }
 
   .tour-header h2 {
