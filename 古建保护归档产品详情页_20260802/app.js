@@ -141,7 +141,7 @@ function revealThumbnail(thumb) {
 }
 
 function setSlide(index, options = {}) {
-  if (!slides.length || !galleryImage || !galleryTitle || !galleryDescription || !galleryCount || !galleryIndex) return;
+  if (!slides.length || !galleryImage || !galleryTitle || !galleryDescription || !galleryIndex) return;
   currentIndex = normalizedIndex(index);
   const slide = slides[currentIndex];
 
@@ -149,7 +149,7 @@ function setSlide(index, options = {}) {
   galleryImage.alt = slide.alt;
   galleryTitle.textContent = slide.title;
   galleryDescription.textContent = slide.description;
-  galleryCount.textContent = `${currentIndex + 1} / ${slides.length}`;
+  if (galleryCount) galleryCount.textContent = `${currentIndex + 1} / ${slides.length}`;
   galleryIndex.textContent = String(currentIndex + 1).padStart(2, '0');
 
   galleryThumbs.forEach((thumb, thumbIndex) => {
