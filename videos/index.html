@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>视频与内容作品｜江佳佳作品集</title>
+  <meta name="description" content="江佳佳的视频与内容作品：Hyper3D 海外社媒与功能宣传视频，以及 Director's CUT、老板不在家两款参赛游戏的宣传视频。">
+  <link rel="stylesheet" href="../styles.css?v=20261203-01">
+  <style>
+    :root { --mix: "IBM Plex Mono", "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif; }
+    .project-page { max-width: 1248px; margin: 0 auto; padding: 132px var(--side, 24px) 96px; }
+    .project-crumb { width: 46px; height: 46px; margin-bottom: 40px; }
+    .project-crumb svg { width: 22px; height: 22px; }
+    .project-hero { padding: 40px; background: var(--white); border: var(--border); box-shadow: 8px 8px 0 var(--ink); }
+    .project-meta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .project-meta-row span { padding: 5px 12px; border: 2px solid var(--ink); font: 700 12px/18px var(--mix); letter-spacing: .3px; }
+    .project-meta-row span:nth-child(1) { background: var(--yellow); }
+    .project-meta-row span:nth-child(2) { background: var(--pink); }
+    .project-meta-row span:nth-child(3) { background: var(--green); }
+    .project-meta-row span:nth-child(4) { background: var(--lavender); }
+    .project-title { margin: 26px 0 0; font: 900 clamp(36px, 5.2vw, 54px)/1.15 var(--display); }
+    .project-title mark { padding: 0 10px; background: var(--yellow); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+    .project-desc { max-width: 880px; margin: 22px 0 0; font: 500 17px/30px var(--sans); }
+    .jump-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+
+    .v-section { margin-top: 88px; scroll-margin-top: 110px; }
+    .v-section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; margin-bottom: 26px; }
+    .v-section-head h2 { margin: 0; font: 900 clamp(28px, 3.4vw, 36px)/1.25 var(--display); }
+    .v-section-head h2 mark { padding: 0 10px; background: var(--blue); }
+    .v-section-head p { margin: 0; max-width: 560px; color: var(--muted); font: 500 15px/24px var(--sans); }
+    .v-sub { margin: 48px 0 8px; font: 800 16px/24px var(--sans); }
+    .v-sub:first-of-type { margin-top: 0; }
+    .v-note { margin: 0 0 18px; color: rgba(10, 10, 10, .62); font: 500 13px/20px var(--sans); }
+
+    /* 同一行卡片等高；媒体区等高；说明、标签、按钮统一贴底 */
+    .v-grid { display: grid; gap: 28px; align-items: stretch; }
+    .v-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .v-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .v-card { display: flex; flex-direction: column; min-width: 0; background: var(--white); border: var(--border); box-shadow: var(--shadow); }
+    .v-media { position: relative; flex: none; aspect-ratio: 16 / 9; background: #111; border-bottom: var(--border); }
+    .v-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #111; }
+    .v-media-ig { aspect-ratio: auto; height: 640px; background: var(--white); overflow: hidden; }
+    .v-media-ig iframe { display: block; width: 100%; height: 100%; border: 0; }
+    .v-media-wx { aspect-ratio: auto; height: 640px; display: flex; flex-direction: column; gap: 8px; padding: 10px; background: var(--blue-soft); }
+    .v-media-wx video { position: static; flex: 1 1 0; min-height: 0; width: 100%; height: auto; background: transparent; }
+    .v-body { display: flex; flex: 1; flex-direction: column; gap: 10px; padding: 20px 22px 22px; }
+    .v-body h3 { margin: 0; font: 900 19px/28px var(--display); }
+    .v-body p { margin: 0; font: 400 14px/23px var(--sans); }
+    .v-body .card-kicker { margin: 0; font-family: var(--mix); text-transform: none; }
+    .v-foot { display: flex; flex-direction: column; gap: 12px; margin-top: auto; padding-top: 6px; }
+    .v-facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .v-facts li { padding: 2px 9px; border: 2px solid var(--ink); background: var(--paper); font: 700 12px/18px var(--mix); }
+    .v-facts li.is-flag { background: var(--yellow); }
+    .v-body .v-role { padding-top: 12px; border-top: 2px dashed rgba(10, 10, 10, .25); }
+    .v-role b { font-weight: 900; }
+    .v-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .v-link { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; color: var(--ink); background: var(--white); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); font: 700 13px/20px var(--sans); text-decoration: none; transition: transform .12s ease, box-shadow .12s ease; }
+    .v-link:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+    .v-link-ig { background: var(--pink); }
+    .v-link-xhs { background: var(--coral); color: var(--white); }
+    .v-link-wx { background: var(--green); }
+    .v-link-yt { background: var(--yellow); }
+
+    @media (max-width: 1020px) {
+      .v-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .v-card-wx { grid-column: 1 / -1; }
+      .v-media-wx { height: auto; flex-direction: row; }
+      .v-media-wx video { flex: 1 1 0; min-width: 0; aspect-ratio: 16 / 9; }
+    }
+    @media (max-width: 820px) {
+      .project-page { padding-top: 108px; }
+      .project-hero { padding: 24px; }
+      .project-desc { font-size: 15px; line-height: 26px; }
+      .v-section { margin-top: 64px; }
+      .v-grid-3, .v-grid-2 { grid-template-columns: 1fr; }
+      .v-card-wx { grid-column: auto; }
+      .v-media-wx { flex-direction: column; }
+      .v-media-wx video { flex: none; width: 100%; }
+      .v-media-ig { height: 600px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" data-header>
+    <nav class="nav-shell" aria-label="主导航">
+      <a class="nav-brand" href="../index.html" aria-label="返回首页">首页</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">菜单</button>
+      <div class="nav-links" id="nav-links">
+        <a href="../index.html#about">关于我</a>
+        <a href="../index.html#products">产品</a>
+        <a href="../index.html#content">内容</a>
+        <a class="active" href="./">视频</a>
+        <a href="../index.html#thesis">设计</a>
+        <a href="../index.html#contact">联系</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="project-page">
+    <a class="project-crumb icon-button" href="../index.html" aria-label="返回首页" title="返回首页">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M19 12H6"/><path d="M11 6l-6 6 6 6"/></svg>
+    </a>
+
+    <section class="project-hero">
+      <div class="project-meta-row">
+        <span>Hyper3D 宣发实习 2026.10 至今</span>
+        <span>Vibe Hacks #06 第二名 · 小红书人气奖</span>
+        <span>群核 3D AI 黑客松 50 强</span>
+        <span>Epic AI MegaJam 2026</span>
+      </div>
+      <h1 class="project-title">视频与<mark>内容作品</mark></h1>
+      <p class="project-desc">我在 AI 3D 生成公司影眸科技 Hyper3D 做市场宣发，主要做海外社媒和展会的功能宣传视频。业余时间用 AI 3D 工具做了两款参赛游戏，宣传视频也由我剪辑。</p>
+      <div class="jump-row">
+        <a class="button button-dark" href="#hyper3d">Hyper3D 宣发作品 <span aria-hidden="true">↓</span></a>
+        <a class="button button-light" href="#games">比赛作品 <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="v-section" id="hyper3d" aria-labelledby="hyper3d-title">
+      <div class="v-section-head">
+        <h2 id="hyper3d-title"><mark>Hyper3D</mark> 宣发作品</h2>
+        <p>市场宣发实习生，负责海外社媒、展会和公众号内容。</p>
+      </div>
+
+      <h3 class="v-sub">官方账号已发布</h3>
+      <p class="v-note">Instagram 在中国大陆可能无法加载，可点按钮打开原帖。</p>
+      <div class="v-grid v-grid-3">
+        <article class="v-card">
+          <div class="v-media v-media-ig">
+            <iframe src="https://www.instagram.com/reel/Df--X5PE5FQ/embed/" title="Hyper3D Instagram：Best AI Rigging Launch" loading="lazy" scrolling="no" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+          <div class="v-body">
+            <p class="card-kicker">Instagram · @deemostech</p>
+            <h3>Auto Rigging 功能上线</h3>
+            <p>一键绑骨功能的上线宣传，用到兽人角色和多种生物骨骼模板。</p>
+            <div class="v-foot">
+              <ul class="v-facts"><li>Reels</li><li>英文</li></ul>
+              <p class="v-role"><b>我参与：</b>角色与骨骼模板素材、录屏。</p>
+              <div class="v-links"><a class="v-link v-link-ig" href="https://www.instagram.com/reel/Df--X5PE5FQ/" target="_blank" rel="noopener noreferrer">在 Instagram 打开 ↗</a></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="v-card">
+          <div class="v-media v-media-ig">
+            <iframe src="https://www.instagram.com/reel/DgbrSgWDWoa/embed/" title="Hyper3D Instagram：Low Poly &amp; Rigging" loading="lazy" scrolling="no" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+          <div class="v-body">
+            <p class="card-kicker">Instagram · @deemostech</p>
+            <h3>Low Poly × Rigging</h3>
+            <p>2,543 面的低模台灯，加 4 节自定义骨骼直接做成动画。</p>
+            <div class="v-foot">
+              <ul class="v-facts"><li>Reels</li><li>英文</li></ul>
+              <p class="v-role"><b>我负责：</b>台灯低模与绑骨动画。</p>
+              <div class="v-links"><a class="v-link v-link-ig" href="https://www.instagram.com/reel/DgbrSgWDWoa/" target="_blank" rel="noopener noreferrer">在 Instagram 打开 ↗</a></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="v-card v-card-wx">
+          <div class="v-media v-media-wx" aria-label="公众号文中的三张配图动图">
+            <video src="media/hyper3d-lowpoly-lamp.mp4" poster="media/hyper3d-lowpoly-lamp.jpg" autoplay muted loop playsinline preload="metadata"></video>
+            <video src="media/hyper3d-lowpoly-retopo.mp4" poster="media/hyper3d-lowpoly-retopo.jpg" autoplay muted loop playsinline preload="metadata"></video>
+            <video src="media/hyper3d-lowpoly-hardsurface.mp4" poster="media/hyper3d-lowpoly-hardsurface.jpg" autoplay muted loop playsinline preload="metadata"></video>
+          </div>
+          <div class="v-body">
+            <p class="card-kicker">公众号 · 影眸Hyper3D · 2026.11.19</p>
+            <h3>Low-Poly 上线推文</h3>
+            <p>介绍 Low-Poly 重拓扑：高低模一致，布线接近艺术家风格。上方是文中 3 张配图。</p>
+            <div class="v-foot">
+              <ul class="v-facts"><li>8 张配图</li><li>中英文两版</li></ul>
+              <p class="v-role"><b>我负责：</b>文中全部配图与模型案例。</p>
+              <div class="v-links"><a class="v-link v-link-wx" href="https://mp.weixin.qq.com/s/MreEZ7S3v8cLFzYcehb_Rw" target="_blank" rel="noopener noreferrer">阅读公众号原文 ↗</a></div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="v-sub">宣传视频</h3>
+      <div class="v-grid v-grid-2">
+        <article class="v-card">
+          <div class="v-media"><video controls preload="none" playsinline poster="media/hyper3d-expo.jpg"><source src="media/hyper3d-expo.mp4" type="video/mp4"></video></div>
+          <div class="v-body">
+            <p class="card-kicker">欧洲 3D 打印展会 · 英文</p>
+            <h3>Rodin Gen-2.5 展会宣传片</h3>
+            <p>按功能分 10 段，介绍建模方式、细节、分件和多色 3MF 导出，用于展台循环播放和 YouTube。</p>
+            <div class="v-foot">
+              <ul class="v-facts"><li>100 秒</li><li>10 段</li><li>37 条包装素材</li></ul>
+              <p class="v-role"><b>我负责：</b>分段结构、包装素材、剪辑与 YouTube 封面。</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="v-card">
+          <div class="v-media"><video controls preload="none" playsinline poster="media/hyper3d-japan-opener.jpg"><source src="media/hyper3d-japan-opener.mp4" type="video/mp4"></video></div>
+          <div class="v-body">
+            <p class="card-kicker">日本市场社媒 · 日文</p>
+            <h3>日本市场开篇片：武士角色</h3>
+            <p>用一个武士角色串起图生 3D、重拓扑、绑骨和场景生成，结尾做成游戏画面。</p>
+            <div class="v-foot">
+              <ul class="v-facts"><li>44 秒</li><li>16:9</li></ul>
+              <p class="v-role"><b>我负责：</b>角色与场景生成、渲染、界面动效和剪辑。</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="v-card">
+          <div class="v-media"><video controls preload="none" playsinline poster="media/hyper3d-auto-rigging.jpg"><source src="media/hyper3d-auto-rigging.mp4" type="video/mp4"></video></div>
+          <div class="v-body">
+            <p class="card-kicker">功能宣传 · 英文版</p>
+            <h3>Auto Rigging 一键绑骨</h3>
+            <p>一键绑骨、导入自定义动作、导出到 Blender，最后接动捕动作出成片。</p>
+            <div class="v-foot">
+              <ul class="v-facts"><li>20 秒</li><li>中英文两版</li></ul>
+              <p class="v-role"><b>我负责：</b>角色制作、录屏与剪辑。</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="v-card">
+          <div class="v-media"><video controls preload="none" playsinline poster="media/hyper3d-blender-mcp.jpg"><source src="media/hyper3d-blender-mcp.mp4" type="video/mp4"></video></div>
+          <div class="v-body">
+            <p class="card-kicker">产品演示 · 英文</p>
+            <h3>Hyper3D × MCP for Blender</h3>
+            <p>在 Blender 里用一句话调用 Hyper3D 生成模型，搭成统一比例的小镇。</p>
+            <div class="v-foot">
+              <ul class="v-facts"><li>76 秒</li><li class="is-flag">样片</li></ul>
+              <p class="v-role"><b>我负责：</b>竞品拆解、场景搭建、录屏与剪辑。</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="v-section" id="games" aria-labelledby="games-title">
+      <div class="v-section-head">
+        <h2 id="games-title"><mark>比赛</mark>作品</h2>
+      </div>
+
+      <div class="v-grid v-grid-2">
+        <article class="v-card">
+          <div class="v-media"><video controls preload="none" playsinline poster="media/directors-cut-trailer.jpg"><source src="media/directors-cut-trailer.mp4" type="video/mp4"></video></div>
+          <div class="v-body">
+            <p class="card-kicker">Epic AI MegaJam 2026 · 独立参赛</p>
+            <h3>Director's CUT</h3>
+            <p>袖珍大学 200 周年校庆上的卡丁车赛。4 天用 UE 5.9 独立完成，137 个模型由 Hyper3D Rodin 生成，配乐配音用 Suno。</p>
+            <div class="v-foot">
+              <ul class="v-facts"><li class="is-flag">群核 3D AI 黑客松 50 强</li><li>59 秒参赛视频</li></ul>
+              <div class="v-links">
+                <a class="v-link v-link-yt" href="https://youtu.be/JZWBE1hTNG4" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+                <a class="v-link v-link-xhs" href="https://xhslink.cn/o/7qALyMTODFl" target="_blank" rel="noopener noreferrer">小红书版 ↗</a>
+                <a class="v-link" href="https://jiangjiajia0520.itch.io/directors-cut" target="_blank" rel="noopener noreferrer">itch.io 试玩 ↗</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="v-card">
+          <div class="v-media"><video controls preload="none" playsinline poster="media/boss-is-away-xhs-2.jpg"><source src="media/boss-is-away-xhs-2.mp4" type="video/mp4"></video></div>
+          <div class="v-body">
+            <p class="card-kicker">Vibe Hacks #06 上海站 · 3 人组队</p>
+            <h3>老板不在家</h3>
+            <p>打工人被老板缩小，在办公桌上闯关。9 小时做完的网页游戏，我负责美术和宣传视频，94 件道具用 Hyper3D 和 Tripo 生成。</p>
+            <div class="v-foot">
+              <ul class="v-facts"><li class="is-flag">第二名 · 小红书人气奖</li><li>46 秒制作过程</li></ul>
+              <div class="v-links">
+                <a class="v-link v-link-xhs" href="https://xhslink.cn/o/CwCSyocbWu" target="_blank" rel="noopener noreferrer">小红书原帖 ↗</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span>© 2026 江佳佳</span><a href="https://beian.miit.gov.cn" target="_blank" rel="noopener noreferrer">浙ICP备2026068170号-1</a></footer>
+
+  <script>
+    const toggle = document.querySelector(".nav-toggle");
+    const links = document.querySelector(".nav-links");
+    if (toggle && links) {
+      toggle.addEventListener("click", () => {
+        const open = links.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", String(open));
+      });
+    }
+    // 同时只播放一个带声音的视频
+    document.querySelectorAll("video[controls]").forEach((v) => {
+      v.addEventListener("play", () => {
+        document.querySelectorAll("video[controls]").forEach((o) => { if (o !== v) o.pause(); });
+      });
+    });
+  </script>
+</body>
+</html>
